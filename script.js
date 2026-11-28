@@ -149,6 +149,13 @@
       const r = ascent.getBoundingClientRect();
       const p = clamp((vh * .6 - r.top) / r.height);
       ink.style.strokeDashoffset = inkLen * (1 - p);
+      // phones draw a straight line instead: share the same progress, and fill each dot once the line reaches it
+      ascent.style.setProperty('--route', reduce ? 1 : p.toFixed(4));
+      const reach = r.top + r.height * (reduce ? 1 : p);
+      $$('.camp', ascent).forEach(c => {
+        const dot = c.getBoundingClientRect().top + 24;
+        c.classList.toggle('is-reached', reach >= dot);
+      });
     }
     ticking = false;
   };

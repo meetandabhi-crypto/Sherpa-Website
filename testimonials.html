@@ -4,14 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Testimonials | Sherpa Education</title>
-  <meta name="description" content="Videos, messages and screenshots from Sherpa Education students in VCE English and VCE General Maths." />
+  <meta name="description" content="Videos, messages and screenshots from Sherpa Education students in VCE English, VCE General Maths and VCE Accounting." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=36" />
+  <link rel="stylesheet" href="styles.css?v=66" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Ccircle cx='512' cy='512' r='512' fill='%23F4F1EA'/%3E%3Cpath fill='%231F1D3F' fill-rule='evenodd' d='M512 252L544 515L536 563L597 515L663 588L802 772L578 772L512 660L446 772L222 772L360 588L427 515L487 563L479 515ZM482 772L512 719L541 772Z'/%3E%3C/svg%3E" />
 </head>
-<body>
+<body data-page="testimonials">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="200 230 624 560">
@@ -25,11 +25,13 @@
     <span class="brand__name">Sherpa Education</span>
   </a>
   <nav class="nav__links" id="navLinks">
-    <a href="index.html#way">The Sherpa Way</a>
-    <a href="index.html#guides">Guides</a>
-    <a href="index.html#subjects">Subjects</a>
-    <a href="index.html#pricing">Pricing</a>
-    <a href="index.html#faq">FAQ</a>
+    <a href="index.html">Home</a>
+    <a href="subjects.html">Subjects</a>
+    <a href="tutors.html">Tutors</a>
+    <a href="testimonials.html" class="is-current" aria-current="page">Reviews</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="policies.html">Policies</a>
+    <a href="#" class="btn btn--sm btn--contact" data-contact>Contact now</a>
     <a href="index.html#enquire" class="btn btn--solid btn--sm nav__cta">Book a free trial</a>
   </nav>
   <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
@@ -40,7 +42,7 @@
     <div class="section-head">
       <p class="kicker">Notes from the summit</p>
       <h2>Every testimonial.</h2>
-      <p class="section-head__sub">Videos, messages and screenshots from Sherpa students in VCE English and VCE General Maths.</p>
+      <p class="section-head__sub">Videos, messages and screenshots from Sherpa students in VCE English, VCE General Maths and VCE Accounting.</p>
     </div>
 
     <div class="tgrid">
@@ -60,6 +62,14 @@
         <div class="vid"><video playsinline preload="none" poster="assets/testimonials/video/student-video-2-poster.jpg"><source src="assets/testimonials/video/student-video-2.mp4" type="video/mp4" /></video><button class="vid__play" type="button" aria-label="Play George's video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
         <figcaption><span class="avatar avatar--init">GN</span><span><b>George N.</b> (Class of 2026)<br/>VCE English</span></figcaption>
       </figure>
+      <figure class="tcard tcard--video" id="alicia">
+        <div class="vid"><video playsinline preload="none" poster="assets/testimonials/video/alicia-poster.jpg"><source src="assets/testimonials/video/alicia.mp4" type="video/mp4" /></video><button class="vid__play" type="button" aria-label="Play Alicia's video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
+        <figcaption><span class="avatar avatar--init">A</span><span><b>Alicia</b> (Class of 2026)<br/>VCE Accounting</span></figcaption>
+      </figure>
+      <figure class="tcard" id="josh">
+        <blockquote><p>"Abhi's VCE English classes were great. I went from averaging 70% and feeling unconfident in English to an A (80%) and feeling less nervous before SACs. I felt after the class I made less mistakes when writing as we would thoroughly correct these in my past writing."</p></blockquote>
+        <figcaption><span class="avatar avatar--init">JH</span><span><b>Josh H.</b> (Class of 2025)<br/>Yarra Valley Grammar · VCE English, 37</span></figcaption>
+      </figure>
       <figure class="tcard" id="hayden">
         <blockquote>
           <p>"Hi Meet, this is Hayden just wanted to say thank you so much for tutoring this year, you've motivated me to study and really put effort into General Maths which I struggled with knowing where to start. Your tutoring is very structured and organised and it helped me to know exactly what I need to do to get where I wanna be. Even though I've only had you during the exam period I've learnt so much through my mistakes and you making it clear to understand.</p>
@@ -67,17 +77,13 @@
         </blockquote>
         <figcaption><span class="avatar avatar--init">H</span><span><b>Hayden</b> (Class of 2026)<br/>VCE General Maths</span></figcaption>
       </figure>
-      <figure class="tcard" id="josh">
-        <blockquote><p>"Abhi's VCE English classes were great. I went from averaging 70% and feeling unconfident in English to an A (80%) and feeling less nervous before SACs. I felt after the class I made less mistakes when writing as we would thoroughly correct these in my past writing."</p></blockquote>
-        <figcaption><span class="avatar avatar--init">JH</span><span><b>Josh H.</b> (Class of 2025)<br/>Yarra Valley Grammar · VCE English, 37</span></figcaption>
+      <figure class="tcard" id="sejal">
+        <blockquote><p>"Before these English classes with Abhi, I felt quite confused and anxious about my results for VCE English. Over time, the consistent and rigorous practice really helped me feel more confident in my writing and analysis, and I became much more at ease with English overall, especially upcoming exams."</p></blockquote>
+        <figcaption><span class="avatar avatar--init">SC</span><span><b>Sejal C.</b> (Class of 2025)<br/>Nossal High School · VCE English, 37</span></figcaption>
       </figure>
       <figure class="tcard" id="nhi">
         <blockquote><p>"Before tutoring, I wasn't very confident in General Maths and struggled with certain topics. Going through practice exam questions helped me the most. I've definitely become more confident and improved my understanding. I would highly recommend Meet as a tutor because he is patient and supportive to my friends in a lower year level who will also be doing General Maths next year."</p></blockquote>
         <figcaption><span class="avatar avatar--init">NN</span><span><b>Nhi N.</b> (Class of 2026)<br/>VCE General Maths</span></figcaption>
-      </figure>
-      <figure class="tcard" id="sejal">
-        <blockquote><p>"Before these English classes with Abhi, I felt quite confused and anxious about my results for VCE English. Over time, the consistent and rigorous practice really helped me feel more confident in my writing and analysis, and I became much more at ease with English overall, especially upcoming exams."</p></blockquote>
-        <figcaption><span class="avatar avatar--init">SC</span><span><b>Sejal C.</b> (Class of 2025)<br/>Nossal High School · VCE English, 37</span></figcaption>
       </figure>
       <figure class="tcard" id="anuga">
         <a class="shot" href="assets/testimonials/anuga-message.png" target="_blank" rel="noopener" aria-label="Open Anuga's full message"><img src="assets/testimonials/anuga-message.png" alt="Message from Anuga: he used to struggle with the Analysing Argument section, the classes were easy to follow and comfortable for asking questions, and with step-by-step prompt breakdowns and specific essay feedback Section C became one of his strongest areas." loading="lazy" /></a>
@@ -90,7 +96,7 @@
     </div>
 
     <div class="tpage__cta">
-      <a href="index.html#enquire" class="btn btn--solid">Book a free trial lesson <span class="arrow">&rarr;</span></a>
+      <a href="index.html#enquire" class="btn btn--solid" data-trial>Book a free trial lesson <span class="arrow">&rarr;</span></a>
       <a href="index.html#voices" class="btn btn--ghost">Back to home</a>
     </div>
   </div>
@@ -103,9 +109,9 @@
       <a href="index.html" class="brand brand--light"><svg class="brand__mark"><use href="#mark" /></svg><span class="brand__name">Sherpa Education</span></a>
       <p class="footer__tag">Guiding VCE students to the summit.</p>
     </div>
-    <div><h4>Explore</h4><a href="index.html#way">The Sherpa Way</a><a href="index.html#route">The route</a><a href="index.html#guides">Guides</a><a href="index.html#pricing">Pricing</a></div>
-    <div><h4>Subjects</h4><a href="index.html#subjects">VCE English</a><a href="index.html#subjects">VCE Psychology</a><a href="index.html#subjects">VCE General Maths</a><a href="index.html#subjects">VCE Accounting</a></div>
-    <div><h4>Contact</h4><a href="index.html#enquire">Book a free trial</a><a href="https://www.instagram.com/sherpa_ed/" target="_blank" rel="noopener">Instagram @sherpa_ed</a></div>
+    <div><h4>Explore</h4><a href="subjects.html">Subjects</a><a href="tutors.html">Tutors</a><a href="testimonials.html">Reviews</a><a href="pricing.html">Pricing</a><a href="policies.html">Policies</a></div>
+    <div><h4>Subjects</h4><a href="subjects.html#english">VCE English</a><a href="subjects.html#psychology">VCE Psychology</a><a href="subjects.html#general-maths">VCE General Maths</a><a href="subjects.html#accounting">VCE Accounting</a></div>
+    <div><h4>Contact</h4><a href="#" data-contact>Contact now</a><span data-phone-row><a href="#" data-phone></a></span><a href="index.html#enquire" data-trial>Book a free trial</a><a href="https://www.instagram.com/sherpa_ed/" target="_blank" rel="noopener" class="footer__ig"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="ig__dot"/></svg>Instagram @sherpa_ed</a></div>
   </div>
   <div class="wrap footer__base">
     <span>&copy; <span id="yr"></span> Sherpa Education</span>
@@ -113,16 +119,10 @@
   </div>
 </footer>
 
+<script src="site.js?v=4"></script>
 <script src="video-cards.js?v=2"></script>
 <script>
   (() => {
-    document.getElementById('yr').textContent = new Date().getFullYear();
-    const nav = document.getElementById('nav'), toggle = document.getElementById('navToggle');
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', open);
-      document.body.style.overflow = open ? 'hidden' : '';
-    });
     // arriving from a "See the rest of the message" link: bring that card into view
     const goToCard = () => {
       const id = decodeURIComponent(location.hash.slice(1));

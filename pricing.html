@@ -1,238 +1,162 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-AU">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pricing | Sherpa Education</title>
-<meta name="description" content="Open pricing for Sherpa Education VCE classes: 5-week blocks, terms and full-year plans, plus multi-subject, sibling and referral discounts.">
-<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=8">
-<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('noNotice'))document.documentElement.classList.add('no-notice');}catch(e){}</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pricing | Sherpa Education</title>
+  <meta name="description" content="Sherpa Education pricing: $80 per subject per week, with multi-subject, full-year and referral discounts. Estimate your cost." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=66" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Ccircle cx='512' cy='512' r='512' fill='%23F4F1EA'/%3E%3Cpath fill='%231F1D3F' fill-rule='evenodd' d='M512 252L544 515L536 563L597 515L663 588L802 772L578 772L512 660L446 772L222 772L360 588L427 515L487 563L479 515ZM482 772L512 719L541 772Z'/%3E%3C/svg%3E" />
 </head>
-<body>
+<body data-page="pricing">
 
-<!-- Logo mark, defined once and reused -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs><path id="mark" fill="currentColor" d="M222 772 L360 588 L427 515 L487 565 L479 515 L511 251 L544 515 L536 565 L597 515 L663 588 L802 772 L577 772 L511 660 L446 772 Z M483 772 L511 719 L541 772 Z"/></defs>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="200 230 624 560">
+    <path fill-rule="evenodd" d="M512 252L544 515L536 563L597 515L663 588L802 772L578 772L512 660L446 772L222 772L360 588L427 515L487 563L479 515ZM482 772L512 719L541 772Z" />
+  </symbol>
 </svg>
 
-<a class="skip-link" href="#main">Skip to content</a>
-
-<div class="notice" id="notice">
-  <p>Enrolments are open. <a href="index.html#start">Start free <span aria-hidden="true">&rarr;</span></a></p>
-  <button class="notice-close" id="noticeClose" type="button" aria-label="Dismiss announcement">&times;</button>
-</div>
-
-<header class="nav-wrap">
-  <div class="nav">
-    <a class="brand" href="index.html" aria-label="Sherpa Education home">
-      <svg class="brand-mark" viewBox="222 251 580 521" aria-hidden="true"><use href="#mark"/></svg>
-      <span class="brand-name">Sherpa Education</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="index.html#mission">Our mission</a>
-      <a href="index.html#team">Meet us</a>
-      <a href="index.html#subjects">Subjects</a>
-      <a href="index.html#stories">Student stories</a>
-      <a href="index.html#how">How it works</a>
-      <a href="pricing.html" aria-current="page">Pricing</a>
-    </nav>
-    <a class="btn btn-primary btn-sm" href="index.html#start">Start free</a>
-  </div>
+<header class="nav" id="nav">
+  <a href="index.html" class="brand" aria-label="Sherpa Education home">
+    <svg class="brand__mark"><use href="#mark" /></svg>
+    <span class="brand__name">Sherpa Education</span>
+  </a>
+  <nav class="nav__links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="subjects.html">Subjects</a>
+    <a href="tutors.html">Tutors</a>
+    <a href="testimonials.html">Reviews</a>
+    <a href="pricing.html" class="is-current" aria-current="page">Pricing</a>
+    <a href="policies.html">Policies</a>
+    <a href="#" class="btn btn--sm btn--contact" data-contact>Contact now</a>
+    <a href="index.html#enquire" class="btn btn--solid btn--sm nav__cta">Book a free trial</a>
+  </nav>
+  <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 
-<a class="float-cta" href="index.html#start">Start free</a>
-
-<main id="main">
-
-  <!-- PRICING -->
-  <section class="section section-tint page-first" id="pricing">
+<main id="top">
+  <section class="phead">
     <div class="wrap">
-      <div class="section-head" data-reveal>
-        <p class="eyebrow">Pricing</p>
-        <h2>Pricing, <em>stated plainly.</em></h2>
-        <p class="lede">Start with a 5-week block. Move to a term or full year when you are ready. The longer the plan, the lower the weekly rate.</p>
-      </div>
+      <p class="kicker">Pricing</p>
+      <h1>One simple price. Clear offers.</h1>
+      <p>$80 per subject per week, with no tiers, no hidden extras and no premium for the "hard" subjects.</p>
+      <div class="phead__ctas"><a href="index.html#enquire" class="btn btn--solid" data-trial>Book a free trial class</a><a href="#" class="btn btn--ghost" data-contact>Contact now</a></div>
+    </div>
+  </section>
 
-      <div class="tabs" role="tablist" aria-label="Choose a subject" data-reveal>
-        <button class="tab" role="tab" id="tab-maths" aria-controls="panel-maths" aria-selected="true" type="button">General Maths</button>
-        <button class="tab" role="tab" id="tab-psychology" aria-controls="panel-psychology" aria-selected="false" tabindex="-1" type="button">Psychology</button>
-        <button class="tab" role="tab" id="tab-accounting" aria-controls="panel-accounting" aria-selected="false" tabindex="-1" type="button">Accounting</button>
-        <button class="tab" role="tab" id="tab-english" aria-controls="panel-english" aria-selected="false" tabindex="-1" type="button">English</button>
-      </div>
-
-      <!-- TODO: point "Enrol now" buttons at the Stripe checkout for each subject -->
-
-      <div class="panel" role="tabpanel" id="panel-maths" aria-labelledby="tab-maths">
-        <p class="panel-note">VCE General Maths &middot; cohort class &middot; 2-hour weekly workshop</p>
-        <div class="plans">
-          <article class="plan card">
-            <h3>5-week block</h3>
-            <p class="plan-note">Minimum commitment</p>
-            <p class="price">$450</p>
-            <p class="per-week">$90 a week</p>
-            <a class="btn btn-primary btn-block" href="index.html?subject=General%20Maths#book">Enrol now</a>
-          </article>
-          <article class="plan card">
-            <h3>Term</h3>
-            <p class="plan-note">10 weeks</p>
-            <p class="price">$800</p>
-            <p class="per-week">$80 a week</p>
-            <a class="btn btn-ghost btn-block" href="index.html?subject=General%20Maths#book">Book a free fit call</a>
-          </article>
-          <article class="plan card plan-feature">
-            <span class="plan-flag">Lowest weekly rate</span>
-            <h3>Full year</h3>
-            <p class="plan-note">40 weeks, including holiday intensives</p>
-            <p class="price">$2,800</p>
-            <p class="per-week">$70 a week</p>
-            <a class="btn btn-primary btn-block" href="index.html?subject=General%20Maths#book">Book a free fit call</a>
-          </article>
-        </div>
-      </div>
-
-
-      <div class="panel" role="tabpanel" id="panel-psychology" aria-labelledby="tab-psychology" hidden>
-        <p class="panel-note">VCE Psychology &middot; cohort class &middot; 2-hour weekly workshop</p>
-        <div class="plans">
-          <article class="plan card">
-            <h3>5-week block</h3>
-            <p class="plan-note">Minimum commitment</p>
-            <p class="price">$450</p>
-            <p class="per-week">$90 a week</p>
-            <a class="btn btn-primary btn-block" href="index.html?subject=Psychology#book">Enrol now</a>
-          </article>
-          <article class="plan card">
-            <h3>Term</h3>
-            <p class="plan-note">10 weeks</p>
-            <p class="price">$800</p>
-            <p class="per-week">$80 a week</p>
-            <a class="btn btn-ghost btn-block" href="index.html?subject=Psychology#book">Book a free fit call</a>
-          </article>
-          <article class="plan card plan-feature">
-            <span class="plan-flag">Lowest weekly rate</span>
-            <h3>Full year</h3>
-            <p class="plan-note">40 weeks, including holiday intensives</p>
-            <p class="price">$2,800</p>
-            <p class="per-week">$70 a week</p>
-            <a class="btn btn-primary btn-block" href="index.html?subject=Psychology#book">Book a free fit call</a>
-          </article>
-        </div>
-      </div>
-
-
-      <div class="panel" role="tabpanel" id="panel-accounting" aria-labelledby="tab-accounting" hidden>
-        <p class="panel-note">VCE Accounting &middot; cohort class &middot; 2-hour weekly workshop</p>
-        <div class="plans">
-          <article class="plan card">
-            <h3>5-week block</h3>
-            <p class="plan-note">Minimum commitment</p>
-            <p class="price">$450</p>
-            <p class="per-week">$90 a week</p>
-            <a class="btn btn-primary btn-block" href="index.html?subject=Accounting#book">Enrol now</a>
-          </article>
-          <article class="plan card">
-            <h3>Term</h3>
-            <p class="plan-note">10 weeks</p>
-            <p class="price">$800</p>
-            <p class="per-week">$80 a week</p>
-            <a class="btn btn-ghost btn-block" href="index.html?subject=Accounting#book">Book a free fit call</a>
-          </article>
-          <article class="plan card plan-feature">
-            <span class="plan-flag">Lowest weekly rate</span>
-            <h3>Full year</h3>
-            <p class="plan-note">40 weeks, including holiday intensives</p>
-            <p class="price">$2,800</p>
-            <p class="per-week">$70 a week</p>
-            <a class="btn btn-primary btn-block" href="index.html?subject=Accounting#book">Book a free fit call</a>
-          </article>
-        </div>
-      </div>
-
-
-      <div class="panel" role="tabpanel" id="panel-english" aria-labelledby="tab-english" hidden>
-        <p class="panel-note">VCE English &middot; small group capped at 6 &middot; 90-minute weekly class</p>
-        <div class="plans">
-          <article class="plan card">
-            <h3>5-week block</h3>
-            <p class="plan-note">Minimum commitment</p>
-            <p class="price">$450</p>
-            <p class="per-week">$90 a week</p>
-            <a class="btn btn-primary btn-block" href="index.html?subject=English#book">Enrol now</a>
-          </article>
-          <article class="plan card">
-            <h3>Term</h3>
-            <p class="plan-note">10 weeks</p>
-            <p class="price">$800</p>
-            <p class="per-week">$80 a week</p>
-            <a class="btn btn-ghost btn-block" href="index.html?subject=English#book">Book a free fit call</a>
-          </article>
-          <article class="plan card plan-feature">
-            <span class="plan-flag">Lowest weekly rate</span>
-            <h3>Full year</h3>
-            <p class="plan-note">40 weeks, including holiday intensives</p>
-            <p class="price">$2,750</p>
-            <p class="per-week">About $69 a week</p>
-            <a class="btn btn-primary btn-block" href="index.html?subject=English#book">Book a free fit call</a>
-          </article>
-        </div>
-      </div>
-
-      <div class="discounts" data-reveal>
-        <h3>Discounts</h3>
-        <div class="discount-grid">
-          <div class="discount">
-            <h4>More than one subject</h4>
-            <p>10% off the second subject. 15% off the third and any after that.</p>
-          </div>
-          <div class="discount">
-            <h4>Siblings</h4>
-            <p>10% off for each additional sibling enrolled.</p>
-          </div>
-          <div class="discount">
-            <h4>Refer a friend</h4>
-            <p>You both get $50 off. Available on term plans and longer, credited once your friend completes four weeks.</p>
-          </div>
-        </div>
-        <p class="fine">Discounts do not stack. The larger discount applies.</p>
+  <section class="page">
+    <div class="wrap">
+      <h2>Current offers</h2>
+      <div class="offers">
+        <div class="offer offer--free"><span class="offer__tag">Free</span><h3>Free trial class</h3><p>Try a full class before you pay anything. No payment details needed.</p></div>
+        <div class="offer"><span class="offer__tag">10% off</span><h3>Extra subjects</h3><p>Take more than one subject and every subject after the first is 10% off.</p></div>
+        <div class="offer"><span class="offer__tag">Save 5%</span><h3>Pay the full year</h3><p>Pay all 40 weeks upfront and save 5% on top of any other discount.</p></div>
+        <div class="offer"><span class="offer__tag">$40 credit</span><h3>Refer a friend</h3><p>Get $40 off for every friend you refer who enrols.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="book cta-band">
-    <div class="wrap cta-inner">
+  <section class="page">
+    <div class="wrap">
+      <p class="kicker">The Sherpa Year 12 program</p>
+      <h2 class="big2">Everything you need for a top study score, <span class="hl-gold">in one program.</span></h2>
+      <p class="lede">40 weeks, from 15 January to your VCE exam. Here's everything included for one subject.</p>
+      <div class="program">
+        <div class="vstack">
+          <ul><li><span class="vtick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 8"/></svg></span><div><b>40 weeks of live 2-hour classes</b><small>80 hours taught by our 99+ ATAR head tutors</small></div><em>$7,200 value</em></li><li><span class="vtick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 8"/></svg></span><div><b>40 weekly 1-hour help classes</b><small>1 extra hour every week for doubts and practice questions</small></div><em>$3,600 value</em></li><li><span class="vtick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 8"/></svg></span><div><b>Topic tests and full practice exams</b><small>Marked and gone through with you, under exam conditions</small></div><em>Included</em></li><li><span class="vtick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 8"/></svg></span><div><b>1:1 consultations</b><small>Book time with your tutor on anything the class didn't crack</small></div><em>Included</em></li><li><span class="vtick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 8"/></svg></span><div><b>24/7 messaging</b><small>Answers from your head tutor, any time</small></div><em>Included</em></li><li><span class="vtick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 8"/></svg></span><div><b>Term reports for parents</b><small>Results, progress and the plan for next term</small></div><em>Included</em></li><li><span class="vtick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L18 8"/></svg></span><div><b>Uni and career mentoring</b><small>Subject choices, ATAR goals, applications and pathways like Medicine and Law</small></div><em>Included</em></li></ul>
+          <div class="vstack__total">
+            <div><small>Total value (hours valued at a $90/hr private tutoring rate)</small><s>$10,800+</s></div>
+            <div class="vstack__price"><b>$3,040</b><small>full year, 5% off &middot; or $80/week</small></div>
+          </div>
+        </div>
+        <div class="program__side">
+          <div class="guarantee">
+            <div class="guarantee__seal" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="38" class="g-dash"/></svg><span>Summit<br>guarantee</span></div>
+            <div>
+              <h3>The Sherpa Summit Guarantee</h3>
+              <p>If your marks haven't improved by the end of your first 5-week block with us, your next 5 weeks of group classes are free.</p>
+              <small>Compared with your most recent school assessment result in that subject. You need to attend every class and complete the set homework. <a href="policies.html#guarantee">See terms.</a></small>
+            </div>
+          </div>
+          <a href="index.html#enquire" class="btn btn--solid btn--block" data-trial>Book a free trial class</a>
+          <a href="#" class="btn btn--ghost btn--block" data-contact>Contact now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="wrap pricegrid">
       <div>
-        <h2>Not sure which plan fits?</h2>
-        <p class="lede">Start with a free fit call, trial class or diagnostic. We will recommend one plan for the student.</p>
+        <h2>How payment works</h2>
+        <p class="lede">One price for every subject: $80 per subject per week, for 2 hours of class, a 1-hour help class and everything above.</p>
+        <ul class="includes">
+          <li>Pay per 5-week block ($400 per subject), or once for the full year and save 5%</li>
+          <li>Each extra subject is 10% off</li>
+          <li>$40 credit for every friend you refer who enrols</li>
+          <li>Your first class is free, with no payment details needed</li>
+        </ul>
+        <p class="calc__fine">Prices are per student and in Australian dollars. Payment is due at the start of each 5-week block, or once for the full year. See our <a href="policies.html">policies</a> for rescheduling and refunds.</p>
       </div>
-      <a class="btn btn-primary" href="index.html#start">Start free</a>
+      <form class="calc" id="calc" onsubmit="return false">
+        <h3>Estimate your cost</h3>
+        <div class="calc__group">
+          <label class="calc__label" for="calcSubjects">Number of subjects <output id="calcSubjectsOut">1 subject</output></label>
+          <input type="range" id="calcSubjects" min="1" max="4" step="1" value="1" />
+          <div class="calc__ticks"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+        </div>
+        <div class="calc__group">
+          <span class="calc__label">Payment</span>
+          <div class="seg">
+            <label><input type="radio" name="calcPay" value="block" checked /><span>Per 5-week block<small>Pay as you go</small></span></label>
+            <label><input type="radio" name="calcPay" value="year" /><span>Full year<small>Save 5%</small></span></label>
+          </div>
+        </div>
+        <div class="calc__group">
+          <label class="calc__label" for="calcRefs">Friends you've referred <output id="calcRefsOut">None</output></label>
+          <input type="range" id="calcRefs" min="0" max="5" step="1" value="0" />
+          <div class="calc__ticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        </div>
+        <div class="calc__out" aria-live="polite">
+          <div class="calc__big"><small>Per week</small><b id="calcWeek">$80</b></div>
+          <div><small id="calcPayLabel">Per 5-week block</small><b id="calcPay">$400</b></div>
+          <div><small>Full year (40 weeks)</small><b id="calcYear">$3,200</b></div>
+          <div class="calc__save" id="calcSave"></div>
+        </div>
+        <p class="calc__fine">Estimate only, for 40 weeks from 15 January. Your first class is free and isn't charged. We'll confirm your exact price before you enrol.</p>
+      </form>
     </div>
   </section>
 
+  <section class="next">
+    <div class="wrap">
+      <h2>Ready to start the climb?</h2>
+      <p>Your first class is free. No payment details, no lock-in.</p>
+      <div class="phead__ctas"><a href="index.html#enquire" class="btn btn--solid" data-trial>Book a free trial class</a><a href="#" class="btn btn--ghost" data-contact>Contact now</a></div>
+    </div>
+  </section>
 </main>
 
-<footer class="site-footer">
-  <!-- TODO: add ABN and contact details once confirmed -->
-  <div class="wrap footer-bar">
-    <a class="brand" href="index.html" aria-label="Back to top">
-      <svg class="brand-mark" viewBox="222 251 580 521" aria-hidden="true"><use href="#mark"/></svg>
-      <span class="brand-name">Sherpa Education</span>
-    </a>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="index.html#team">Meet us</a>
-      <a href="index.html#subjects">Subjects</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="index.html#faq">FAQ</a>
-      <a href="index.html#start">Start free</a>
-    </nav>
-    <p>&copy; 2026 Sherpa Education</p>
+<footer class="footer">
+  <div class="footer__topo" aria-hidden="true"></div>
+  <div class="wrap footer__grid">
+    <div>
+      <a href="index.html" class="brand brand--light"><svg class="brand__mark"><use href="#mark" /></svg><span class="brand__name">Sherpa Education</span></a>
+      <p class="footer__tag">Guiding VCE students to the summit.</p>
+    </div>
+    <div><h4>Explore</h4><a href="subjects.html">Subjects</a><a href="tutors.html">Tutors</a><a href="testimonials.html">Reviews</a><a href="pricing.html">Pricing</a><a href="policies.html">Policies</a></div>
+    <div><h4>Subjects</h4><a href="subjects.html#english">VCE English</a><a href="subjects.html#psychology">VCE Psychology</a><a href="subjects.html#general-maths">VCE General Maths</a><a href="subjects.html#accounting">VCE Accounting</a></div>
+    <div><h4>Contact</h4><a href="#" data-contact>Contact now</a><span data-phone-row><a href="#" data-phone></a></span><a href="index.html#enquire" data-trial>Book a free trial</a><a href="https://www.instagram.com/sherpa_ed/" target="_blank" rel="noopener" class="footer__ig"><svg class="ig" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" class="ig__dot"/></svg>Instagram @sherpa_ed</a></div>
+  </div>
+  <div class="wrap footer__base">
+    <span>&copy; <span id="yr"></span> Sherpa Education</span>
+    <span>VCE&reg; is a registered trademark of the VCAA. The VCAA does not endorse or make any warranties regarding this website.</span>
   </div>
 </footer>
 
-<script src="js/main.js?v=6"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>
