@@ -6,7 +6,7 @@
 /* ======================= EDIT THESE ======================= */
 const SHERPA = {
   phone: '0481 840 013',           // Abhi's mobile. Leave '' to hide Call / Text.
-  booking: '',                     // online booking link (Calendly, Google Calendar…). Leave '' to hide "Book a time instantly".
+  booking: 'https://calendly.com/meetandabhi/15-min-fit-call',   // Calendly link. Leave '' to hide "Pick a time instantly".
   instagram: 'https://www.instagram.com/sherpa_ed/',
   formspree: 'https://formspree.io/f/mnpdzoqz',
   // pricing (tentative, change any time)
@@ -58,7 +58,7 @@ const SHERPA = {
       <button class="cmodal__x" type="button" aria-label="Close" data-close>&times;</button>
       <h2 class="cmodal__title" id="cmodalTitle">Contact us now</h2>
       <p class="cmodal__sub" id="cmodalSub">Leave your details and we'll call you back, or reach us straight away below.</p>
-      ${SHERPA.booking ? `<a class="cmodal__book" href="${SHERPA.booking}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a time instantly</a>
+      ${SHERPA.booking ? `<a class="cmodal__book" href="${SHERPA.booking}" target="_blank" rel="noopener" data-booking><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Pick a time instantly</a>
       <p class="cmodal__or"><span>or leave your details</span></p>` : ''}
       <form class="cmodal__form" id="cmodalForm" action="${SHERPA.formspree}" method="POST" novalidate>
         <input type="hidden" name="_subject" value="New Sherpa call-back request" />
@@ -133,6 +133,27 @@ const SHERPA = {
 
   $$('[data-contact]').forEach(b => b.addEventListener('click', e => open(e, 'contact')));
   $$('[data-trial]').forEach(b => b.addEventListener('click', e => open(e, 'trial')));
+
+  /* ---------- Calendly: "Pick a time instantly" opens the booking calendar over the page ---------- */
+  let calLoading = null;
+  const loadCalendly = () => calLoading || (calLoading = new Promise((res, rej) => {
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'https://assets.calendly.com/assets/external/widget.css'; document.head.appendChild(css);
+    const s = document.createElement('script'); s.src = 'https://assets.calendly.com/assets/external/widget.js'; s.async = true;
+    s.onload = () => (window.Calendly ? res() : rej()); s.onerror = rej; document.head.appendChild(s);
+  }));
+  const openCalendly = e => {
+    if (!SHERPA.booking) return;
+    e.preventDefault();
+    if (!modal.hidden) close();
+    loadCalendly()
+      .then(() => window.Calendly.initPopupWidget({ url: SHERPA.booking + '?hide_gdpr_banner=1' }))
+      .catch(() => window.open(SHERPA.booking, '_blank', 'noopener'));   // if Calendly can't load, open it in a new tab
+  };
+  $$('[data-booking]').forEach(b => {
+    if (!SHERPA.booking) { const wrap = b.closest('[data-booking-wrap]'); (wrap || b).hidden = true; return; }
+    b.href = SHERPA.booking;
+    b.addEventListener('click', openCalendly);
+  });
   $$('[data-close]', modal).forEach(b => b.addEventListener('click', close));
   addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
 

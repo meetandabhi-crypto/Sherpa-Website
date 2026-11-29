@@ -1844,3 +1844,32 @@ h3 { font-weight: 600; }
   .wk__msg { padding: .6rem 0; font-size: .76rem; }
 }
 @media (max-width: 760px) { .wk__msg { display: block; } .wk__msg .wk__dot { display: inline-block; margin-right: .45rem; vertical-align: 1px; } }
+
+/* Calendly "Pick a time instantly" at the top of the bottom booking form */
+.form__book { display: grid; gap: .7rem; }
+.form__bookbtn { display: flex; align-items: center; justify-content: center; gap: .55rem; text-decoration: none; font-weight: 800; font-size: 1.02rem; color: var(--navy); background: #E3B877; border-radius: 999px; padding: .95rem 1rem; box-shadow: 0 14px 26px -14px rgba(227, 184, 119, .7); transition: transform .2s var(--ease), background .2s; }
+.form__bookbtn:hover { transform: translateY(-1px); background: #EBC68E; }
+.form__bookbtn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.form__or { display: flex; align-items: center; gap: .7rem; color: rgba(244, 241, 234, .6); font-size: .8rem; font-weight: 700; }
+.form__or::before, .form__or::after { content: ""; flex: 1; height: 1px; background: rgba(244, 241, 234, .18); }
+.calendly-overlay { z-index: 300 !important; }
+@media (max-width: 560px) { .form__bookbtn { padding: .7rem .9rem; font-size: .88rem; } .form__or { font-size: .68rem; } }
+
+/* phones/tablets: a "Book a free trial" button always visible in the sticky top bar, next to the menu */
+.nav__mcta { display: none; }
+@media (max-width: 1100px) {
+  .nav__mcta { display: inline-flex; align-items: center; margin-left: auto; margin-right: .6rem; text-decoration: none; white-space: nowrap;
+    font-weight: 800; font-size: .82rem; color: var(--navy); background: #E3B877; border-radius: 999px; padding: .55rem .95rem; position: relative; z-index: 2; }
+  .nav__mcta:hover { background: #EBC68E; }
+  .nav.is-open .nav__mcta { visibility: hidden; }
+}
+@media (max-width: 380px) { .nav__mcta { font-size: .74rem; padding: .5rem .75rem; margin-right: .45rem; } }
+@media (max-width: 420px) {
+  .nav .brand { gap: .45rem; }
+  .nav .brand__name { font-size: .98rem; }
+  .nav__mcta { font-size: .74rem; padding: .5rem .75rem; margin-right: .45rem; margin-left: .5rem; }
+  .nav__toggle { width: 40px; height: 40px; }
+  .nav__toggle span { left: 11px; right: 11px; } .nav__toggle span:first-child { top: 14px; } .nav__toggle span:last-child { top: 22px; }
+}
+@media (max-width: 345px) { .nav .brand__name { display: none; } }
+@media (max-width: 1100px) { .nav { justify-content: flex-start; } .nav__mcta { margin-left: auto !important; } }
