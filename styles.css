@@ -1873,3 +1873,72 @@ h3 { font-weight: 600; }
 }
 @media (max-width: 345px) { .nav .brand__name { display: none; } }
 @media (max-width: 1100px) { .nav { justify-content: flex-start; } .nav__mcta { margin-left: auto !important; } }
+
+/* enquiry form: Calendly is the last step after the details are sent */
+.form__next { font-size: .82rem; color: rgba(244, 241, 234, .62); text-align: center; margin: 0 0 -.3rem; }
+.form.is-booking > :not(.form__cal):not(.form__status) { display: none !important; }
+.form__cal { display: grid; gap: .45rem; scroll-margin-top: 90px; animation: riseIn .5s var(--ease) both; }
+.form__cal[hidden] { display: none; }
+.form__cal-step { font-weight: 700; font-size: .85rem; color: #E3B877; }
+.form__cal-title { font-family: var(--serif); font-weight: 700; font-size: 1.55rem; letter-spacing: -.01em; color: var(--cream); line-height: 1.15; }
+.form__cal-text { font-size: .92rem; color: rgba(244, 241, 234, .75); line-height: 1.5; max-width: 46ch; }
+.form__cal-widget { margin-top: .5rem; height: 680px; border-radius: 16px; overflow: hidden; background: #fff; }
+.form__cal-widget iframe { width: 100%; height: 100%; border: 0; }
+.form__cal-skip { justify-self: center; margin-top: .4rem; font: inherit; font-weight: 700; font-size: .84rem; color: var(--cream); background: none; border: 0; border-bottom: 1.5px solid rgba(244, 241, 234, .45); padding: 0 0 2px; cursor: pointer; }
+.form__cal-skip:hover { border-color: var(--cream); }
+.form__cal-skip[hidden] { display: none; }
+.form__status.is-next .form__again { display: none; }
+@media (max-width: 560px) {
+  .form__cal-title { font-size: 1.2rem; }
+  .form__cal-text { font-size: .84rem; }
+  .form__cal-widget { height: 660px; margin-left: -.35rem; margin-right: -.35rem; }
+  .form__next { font-size: .74rem; }
+}
+
+/* booking section: Calendly embedded in place of the old form */
+.booker { display: grid; gap: .8rem; }
+.booker__widget { height: 700px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55); display: grid; place-items: center; }
+.booker__widget iframe { width: 100%; height: 100%; border: 0; }
+.booker__widget > div { width: 100%; height: 100%; }
+.booker__loading { color: #5E5C70; font-size: .95rem; }
+.booker__fallback { font-weight: 800; color: var(--navy); background: #E3B877; border-radius: 999px; padding: .85rem 1.3rem; text-decoration: none; }
+.booker__alt { text-align: center; font-size: .9rem; color: rgba(244, 241, 234, .7); }
+.booker__alt a { color: var(--cream); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) {
+  .booker__widget { height: 640px; border-radius: 16px; }
+  .booker__alt { font-size: .8rem; }
+}
+
+/* trial popup: step 2 is the Calendly calendar inside the same card */
+.cmodal__email[hidden] { display: none; }
+.cmodal.is-cal .cmodal__card { width: min(560px, 100%); padding-bottom: 1rem; }
+.cmodal.is-cal .cmodal__form, .cmodal.is-cal .cmodal__quick, .cmodal.is-cal .cmodal__fine { display: none; }
+.cmodal.is-cal .cmodal__sub { margin-bottom: .7rem; }
+.cmodal__cal { height: min(640px, calc(100vh - 210px)); min-height: 420px; border-radius: 16px; overflow: hidden; background: #fff; animation: riseIn .4s var(--ease) both; }
+.cmodal__cal[hidden] { display: none; }
+.cmodal__cal > div, .cmodal__cal iframe { width: 100%; height: 100%; border: 0; }
+.cmodal__back { display: block; margin: .7rem auto 0; font: inherit; font-weight: 700; font-size: .84rem; color: var(--ink-soft); background: none; border: 0; cursor: pointer; }
+.cmodal__back[hidden] { display: none; }
+.cmodal__back:hover { color: var(--navy); }
+@media (max-width: 560px) {
+  .cmodal.is-cal { padding: 8px; }
+  .cmodal.is-cal .cmodal__card { padding: 1rem .7rem .8rem; }
+  .cmodal__cal { height: calc(100vh - 170px); }
+}
+
+/* bottom booking card: same two steps as the trial popup */
+.summit__hl { color: var(--cream); padding: 0 .14em 0 0; margin: 0; background: linear-gradient(transparent 42%, rgba(227, 184, 119, .62) 42%, rgba(227, 184, 119, .62) 90%, transparent 90%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.bcard { background: var(--cream); color: var(--navy); border-radius: 24px; padding: 1.6rem 1.5rem 1.2rem; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55); scroll-margin-top: 90px; }
+.bcard__step { font-weight: 800; font-size: .95rem; margin-bottom: .9rem; color: var(--navy); }
+.bcard__step span { font-weight: 600; color: var(--ink-soft); }
+.bcard__form[hidden], .bcard__fine[hidden] { display: none; }
+.bcard__fine { text-align: center; color: var(--ink-faint); font-size: .8rem; margin-top: .8rem; }
+.bcard__cal { height: 660px; border-radius: 16px; overflow: hidden; background: #fff; animation: riseIn .4s var(--ease) both; }
+.bcard__cal[hidden] { display: none; }
+.bcard__cal > div, .bcard__cal iframe { width: 100%; height: 100%; border: 0; }
+@media (max-width: 560px) {
+  .bcard { padding: 1.1rem 1rem 1rem; border-radius: 20px; }
+  .bcard.is-cal { padding: .9rem .6rem .8rem; }
+  .bcard__step { font-size: .85rem; }
+  .bcard__cal { height: 640px; }
+}

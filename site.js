@@ -58,17 +58,16 @@ const SHERPA = {
       <button class="cmodal__x" type="button" aria-label="Close" data-close>&times;</button>
       <h2 class="cmodal__title" id="cmodalTitle">Contact us now</h2>
       <p class="cmodal__sub" id="cmodalSub">Leave your details and we'll call you back, or reach us straight away below.</p>
-      ${SHERPA.booking ? `<a class="cmodal__book" href="${SHERPA.booking}" target="_blank" rel="noopener" data-booking><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Pick a time instantly</a>
-      <p class="cmodal__or"><span>or leave your details</span></p>` : ''}
       <form class="cmodal__form" id="cmodalForm" action="${SHERPA.formspree}" method="POST" novalidate>
         <input type="hidden" name="_subject" value="New Sherpa call-back request" />
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="form__trap" />
         <input name="name" placeholder="Your name" autocomplete="name" required aria-label="Your name" />
+        <input name="email" type="email" placeholder="Email" autocomplete="email" aria-label="Email" class="cmodal__email" />
         <div class="cmodal__row">
           <input name="phone" type="tel" placeholder="Phone" autocomplete="tel" required aria-label="Phone" />
           <select name="year" aria-label="Year level"><option>Year 12</option><option>Year 11</option><option>Parent</option></select>
         </div>
-        <select name="subject" aria-label="Subject"><option value="">Subject (pick one)</option><option>VCE English</option><option>VCE Psychology</option><option>VCE General Maths</option><option>VCE Accounting</option><option>Not sure yet</option></select>
+        <select name="subject" aria-label="Subject"><option value="">Subject (pick one)</option><option>VCE English</option><option>VCE Psychology</option><option>VCE General Maths</option><option>VCE Accounting</option></select>
         <button class="cmodal__send" type="submit">Get my free call-back <span aria-hidden="true">&rarr;</span></button>
         <p class="cmodal__note" role="status"></p>
       </form>
@@ -78,12 +77,14 @@ const SHERPA = {
         <a href="${SHERPA.instagram}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="ig-o"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></svg>Instagram</a>
       </div>
       <p class="cmodal__fine">Free call · No obligation</p>
+      <div class="cmodal__cal" hidden></div>
+      <button type="button" class="cmodal__back" hidden>&larr; Edit my details</button>
     </div>`;
   document.body.appendChild(modal);
 
   // two moods: "Book a free trial" buttons and "Contact now" buttons
   const MODES = {
-    trial: { title: 'Book your free trial', sub: 'Leave your details and we\'ll call you to set up your first class. It\'s free, with no payment details needed.', subject: 'New free trial booking', send: 'Book my free trial', fine: 'First class free · No lock-in · No payment details' },
+    trial: { title: 'Book your free trial', sub: 'Pop in your details, then pick a time for a free 15-minute fit call.', subject: 'New free trial booking', send: 'Next: pick a time', fine: 'Takes 30 seconds · First class free · No payment details' },
     contact: { title: 'Contact us now', sub: 'Leave your details and we\'ll call you back, or reach us straight away below.', subject: 'New Sherpa call-back request', send: 'Get my free call-back', fine: 'Free call · No obligation' },
   };
   let mode = MODES.contact;
@@ -94,8 +95,36 @@ const SHERPA = {
     $('input[name=_subject]', modal).value = mode.subject;
     $('.cmodal__send', modal).innerHTML = `${mode.send} <span aria-hidden="true">&rarr;</span>`;
     $('.cmodal__fine', modal).textContent = mode.fine;
+    $('.cmodal__email', modal).hidden = m !== 'trial';
+    resetSteps();
     $('.cmodal__note', modal).textContent = '';
   };
+
+  /* step 2 of the trial popup: the calendar replaces the form, with their details filled in */
+  function calQuery(who) {   // their details, passed into Calendly so they never type them twice
+    const ph = (who.phone || '').replace(/[^\d+]/g, '');
+    const intl = ph.startsWith('0') ? '+61' + ph.slice(1) : ph;
+    return 'hide_gdpr_banner=1&hide_event_type_details=1&name=' + encodeURIComponent(who.name) + '&email=' + encodeURIComponent(who.email)
+      + (intl ? '&a1=' + encodeURIComponent(intl) : '') + (who.subject ? '&a2=' + encodeURIComponent(who.subject) : '');
+  }
+  function resetSteps() {
+    modal.classList.remove('is-cal');
+    const cal = $('.cmodal__cal', modal); cal.hidden = true; cal.innerHTML = '';
+    $('.cmodal__back', modal).hidden = true;
+  }
+  function calendarStep(who) {
+    const cal = $('.cmodal__cal', modal);
+    const q = calQuery(who);
+    return loadCalendly().then(() => {
+      modal.classList.add('is-cal');
+      $('#cmodalTitle', modal).textContent = 'Pick a time';
+      $('#cmodalSub', modal).textContent = 'Last step. Your details are already filled in.';
+      cal.hidden = false; cal.innerHTML = '';
+      $('.cmodal__back', modal).hidden = false;
+      window.Calendly.initInlineWidget({ url: SHERPA.booking + '?' + q, parentElement: cal });
+      $('.cmodal__card', modal).scrollTop = 0;
+    });
+  }
 
   let lastFocus = null;
   const open = (e, m = 'contact', focus = true) => {
@@ -118,7 +147,7 @@ const SHERPA = {
     try { if (sessionStorage.getItem(KEY)) return; } catch {}
     const show = () => {
       try { if (sessionStorage.getItem(KEY)) return; } catch {}
-      if (!modal.hidden) return;
+      if (!modal.hidden || document.querySelector('.calendly-overlay')) return;
       try { sessionStorage.setItem(KEY, '1'); } catch {}
       open(null, 'trial', false);   // don't jump the cursor into the form (avoids popping the phone keyboard)
     };
@@ -141,6 +170,13 @@ const SHERPA = {
     const s = document.createElement('script'); s.src = 'https://assets.calendly.com/assets/external/widget.js'; s.async = true;
     s.onload = () => (window.Calendly ? res() : rej()); s.onerror = rej; document.head.appendChild(s);
   }));
+  function openBooking() {
+    if (!SHERPA.booking) return open(null, 'trial', false);
+    if (!modal.hidden) close();
+    loadCalendly()
+      .then(() => window.Calendly.initPopupWidget({ url: SHERPA.booking + '?hide_gdpr_banner=1' }))
+      .catch(() => open(null, 'trial', false));   // Calendly didn't load: show the call-back form instead
+  }
   const openCalendly = e => {
     if (!SHERPA.booking) return;
     e.preventDefault();
@@ -149,18 +185,62 @@ const SHERPA = {
       .then(() => window.Calendly.initPopupWidget({ url: SHERPA.booking + '?hide_gdpr_banner=1' }))
       .catch(() => window.open(SHERPA.booking, '_blank', 'noopener'));   // if Calendly can't load, open it in a new tab
   };
+  window.SherpaBook = { url: SHERPA.booking, load: loadCalendly };
+  /* bottom of the home page: the same two steps as the trial popup */
+  const booker = $('#booker'), bform = $('#bookerForm');
+  if (booker && bform) {
+    const bnote = $('.cmodal__note', bform), bsend = $('.cmodal__send', bform), bcal = $('.bcard__cal', booker);
+    const bback = $('.bcard__back', booker), bstep = $('#bcardStep'), bfine = $('.bcard__fine', booker);
+    const sendLabel = bsend.innerHTML;
+    const toForm = () => {
+      booker.classList.remove('is-cal'); bform.hidden = false; bfine.hidden = false;
+      bcal.hidden = true; bcal.innerHTML = ''; bback.hidden = true;
+      bstep.innerHTML = 'Step 1 of 2 &middot; Your details';
+    };
+    bback.addEventListener('click', toForm);
+    bform.addEventListener('submit', async e => {
+      e.preventDefault();
+      const who = { name: bform.name.value.trim(), email: bform.email.value.trim(), phone: bform.phone.value.trim(), subject: bform.subject.value };
+      const bad = { name: !who.name, email: !/^\S+@\S+\.\S+$/.test(who.email), phone: who.phone.replace(/\D/g, '').length < 8 };
+      Object.keys(bad).forEach(k => bform[k].classList.toggle('is-error', bad[k]));
+      if (bad.name || bad.email || bad.phone) { bnote.className = 'cmodal__note is-bad'; bnote.textContent = 'Please add your name, email and a phone number.'; return; }
+      bsend.disabled = true; bsend.textContent = 'Sending…'; bnote.textContent = '';
+      try {
+        const res = await fetch(bform.action, { method: 'POST', body: new FormData(bform), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error();
+        if (!SHERPA.booking) { bform.reset(); bnote.className = 'cmodal__note is-good'; bnote.textContent = 'Thanks! We\'ll call you shortly to book your free trial.'; return; }
+        await loadCalendly().then(() => {
+          booker.classList.add('is-cal'); bform.hidden = true; bfine.hidden = true;
+          bstep.innerHTML = 'Step 2 of 2 &middot; Pick a time <span>(your details are filled in)</span>';
+          bcal.hidden = false; bcal.innerHTML = ''; bback.hidden = false;
+          window.Calendly.initInlineWidget({ url: SHERPA.booking + '?' + calQuery(who), parentElement: bcal });
+          bform.reset();
+          booker.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }).catch(() => { bform.reset(); bnote.className = 'cmodal__note is-good'; bnote.textContent = 'Thanks! We\'ll call you shortly to book your free trial.'; });
+      } catch {
+        bnote.className = 'cmodal__note is-bad'; bnote.textContent = 'Sorry, that didn\'t send. Please try again, or message us on Instagram @sherpa_ed.';
+      } finally {
+        bsend.disabled = false; bsend.innerHTML = sendLabel;
+      }
+    });
+  }
   $$('[data-booking]').forEach(b => {
     if (!SHERPA.booking) { const wrap = b.closest('[data-booking-wrap]'); (wrap || b).hidden = true; return; }
     b.href = SHERPA.booking;
     b.addEventListener('click', openCalendly);
   });
   $$('[data-close]', modal).forEach(b => b.addEventListener('click', close));
+  $('.cmodal__back', modal).addEventListener('click', () => setMode('trial'));
   addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) close(); });
 
   const cform = $('#cmodalForm'), cnote = $('.cmodal__note', modal), csend = $('.cmodal__send', modal);
   cform.addEventListener('submit', async e => {
     e.preventDefault();
-    const name = cform.name.value.trim(), phone = cform.phone.value.trim();
+    const name = cform.name.value.trim(), phone = cform.phone.value.trim(), email = cform.email.value.trim();
+    const trial = mode === MODES.trial;
+    const badEmail = trial && !/^\S+@\S+\.\S+$/.test(email);
+    cform.email.classList.toggle('is-error', badEmail);
+    if (badEmail && name && phone.replace(/\D/g, '').length >= 8) { cnote.textContent = 'Please add an email so we can send your booking.'; cnote.className = 'cmodal__note is-bad'; return; }
     cform.name.classList.toggle('is-error', !name);
     cform.phone.classList.toggle('is-error', phone.replace(/\D/g, '').length < 8);
     if (!name || phone.replace(/\D/g, '').length < 8) { cnote.textContent = 'Please add your name and a phone number we can call.'; cnote.className = 'cmodal__note is-bad'; return; }
@@ -168,9 +248,15 @@ const SHERPA = {
     try {
       const res = await fetch(cform.action, { method: 'POST', body: new FormData(cform), headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error();
-      cform.reset();
+      const who = { name, email, phone, subject: cform.subject.value };
       cnote.className = 'cmodal__note is-good';
-      cnote.textContent = mode === MODES.trial ? 'Thanks! We\'ll call you shortly to book your free trial.' : 'Thanks! We\'ll call you back shortly.';
+      if (trial && SHERPA.booking) {
+        // step 2: the calendar, inside the same popup
+        await calendarStep(who).then(() => cform.reset()).catch(() => { cform.reset(); cnote.textContent = 'Thanks! We\'ll call you shortly to book your free trial.'; });
+      } else {
+        cform.reset();
+        cnote.textContent = mode === MODES.trial ? 'Thanks! We\'ll call you shortly to book your free trial.' : 'Thanks! We\'ll call you back shortly.';
+      }
     } catch {
       cnote.className = 'cmodal__note is-bad';
       cnote.textContent = 'Sorry, that didn\'t send. Please try again, or message us on Instagram @sherpa_ed.';
