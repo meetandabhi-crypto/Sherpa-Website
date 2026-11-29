@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=70" />
+  <link rel="stylesheet" href="styles.css?v=77" />
   <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-on')}catch(e){}</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Ccircle cx='512' cy='512' r='512' fill='%23F4F1EA'/%3E%3Cpath fill='%231F1D3F' fill-rule='evenodd' d='M512 252L544 515L536 563L597 515L663 588L802 772L578 772L512 660L446 772L222 772L360 588L427 515L487 563L479 515ZM482 772L512 719L541 772Z'/%3E%3C/svg%3E" />
 </head>
@@ -460,53 +460,36 @@
     <div class="wrap summit__wrap">
       <div class="summit__copy">
         <svg class="summit__mark reveal"><use href="#mark" /></svg>
-        <h2 class="reveal">The view from the top is worth the climb.</h2>
-        <p class="reveal">Book a free trial class and we'll be in touch to find the right group for you.</p>
+        <h2 class="reveal"><span class="summit__hl">Book your free trial.</span></h2>
+        <p class="reveal">Pick a time for a free 15-minute fit call, and we'll see if Sherpa is the right fit for you.</p>
         <ul class="summit__ticks reveal">
           <li>First class free</li><li>No lock-in, no payment details</li><li>Units 3/4, groups of 8 or fewer</li>
         </ul>
       </div>
 
-      <!-- Enquiries go to Formspree (form mnpdzoqz), which emails them on. script.js sends them in the background. -->
-      <form class="form reveal" id="enquiryForm" action="https://formspree.io/f/mnpdzoqz" method="POST" novalidate>
-        <input type="hidden" name="_subject" value="New Sherpa free trial enquiry" />
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="form__trap" />
-        <div class="form__book" data-booking-wrap>
-          <a href="#" class="form__bookbtn" data-booking><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Pick a time instantly</a>
-          <p class="form__or"><span>or leave your details and we'll call you</span></p>
+      <!-- Bookings go straight into Calendly (15 Min Fit Call). The questions are set on the event type in Calendly. -->
+      <div class="booker reveal">
+        <div class="bcard" id="booker">
+          <p class="bcard__step" id="bcardStep">Step 1 of 2 &middot; Your details</p>
+          <form class="cmodal__form bcard__form" id="bookerForm" action="https://formspree.io/f/mnpdzoqz" method="POST" novalidate>
+            <input type="hidden" name="_subject" value="New free trial booking (website)" />
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="form__trap" />
+            <input name="name" placeholder="Your name" autocomplete="name" required aria-label="Your name" />
+            <input name="email" type="email" placeholder="Email" autocomplete="email" required aria-label="Email" />
+            <div class="cmodal__row">
+              <input name="phone" type="tel" placeholder="Phone" autocomplete="tel" required aria-label="Phone" />
+              <select name="year" aria-label="Year level"><option>Year 12</option><option>Year 11</option><option>Parent</option></select>
+            </div>
+            <select name="subject" aria-label="Subject"><option value="">Subject (pick one)</option><option>VCE English</option><option>VCE Psychology</option><option>VCE General Maths</option><option>VCE Accounting</option></select>
+            <button class="cmodal__send" type="submit">Next: pick a time <span aria-hidden="true">&rarr;</span></button>
+            <p class="cmodal__note" role="status"></p>
+          </form>
+          <div class="bcard__cal" hidden></div>
+          <button type="button" class="cmodal__back bcard__back" hidden>&larr; Edit my details</button>
+          <p class="bcard__fine">Takes 30 seconds &middot; First class free &middot; No payment details</p>
         </div>
-        <div class="form__row">
-          <label>Student name<input name="student" required autocomplete="name" placeholder="Jane Citizen" /></label>
-          <label>School<input name="school" placeholder="Your school" /></label>
-        </div>
-        <div class="form__row">
-          <label>Email<input type="email" name="email" required autocomplete="email" /></label>
-          <label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
-        </div>
-        <fieldset class="form__subjects">
-          <legend>Subjects</legend>
-          <label class="chip"><input type="checkbox" name="subjects" value="English" /><span>VCE English</span></label>
-          <label class="chip"><input type="checkbox" name="subjects" value="Psychology" /><span>VCE Psychology</span></label>
-          <label class="chip"><input type="checkbox" name="subjects" value="General Maths" /><span>VCE General Maths</span></label>
-          <label class="chip"><input type="checkbox" name="subjects" value="Accounting" /><span>VCE Accounting</span></label>
-        </fieldset>
-        <label>Anything we should know?<textarea name="message" rows="3" placeholder="Current marks, goals, SAC dates…"></textarea></label>
-        <button type="submit" class="btn btn--cream btn--block magnetic">Start my ascent <span class="arrow">&uarr;</span></button>
-        <p class="form__note" id="formNote" role="status"></p>
-        <!-- sending / sent overlay: a climber goes up the ridge while it sends, a flag goes up when it lands -->
-        <div class="form__status" id="formStatus" aria-live="polite" hidden>
-          <svg class="climb" viewBox="0 0 160 100" aria-hidden="true">
-            <path class="climb__ghost" d="M10 90 L58 40 L72 54 L100 18 L150 90" />
-            <path class="climb__ridge" d="M10 90 L58 40 L72 54 L100 18 L150 90" pathLength="1" />
-            <g class="climb__flag"><path class="climb__pole" d="M100 18 V-4" /><path class="climb__cloth" d="M100 -3 L120 2 L100 8 Z" /></g>
-            <circle class="climb__dot" r="4.5" />
-          </svg>
-          <p class="form__status-title" id="formStatusTitle">Sending your details</p>
-          <p class="form__status-text" id="formStatusText">Hang tight, this only takes a moment.</p>
-          <span class="form__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
-          <button type="button" class="form__again" id="formAgain">Send another enquiry</button>
-        </div>
-      </form>
+        <p class="booker__alt">Prefer we call you? <a href="#" data-contact>Leave your number</a></p>
+      </div>
     </div>
     <svg class="summit__range" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true">
       <path class="sr1" d="M0 200V130L140 100L260 120L420 60L560 110L720 40L860 96L1020 50L1180 104L1320 76L1440 110V200Z" />
@@ -533,7 +516,7 @@
 </footer>
 
 <script src="video-cards.js?v=2"></script>
-<script src="script.js?v=25"></script>
-<script src="site.js?v=5"></script>
+<script src="script.js?v=29"></script>
+<script src="site.js?v=13"></script>
 </body>
 </html>
