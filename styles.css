@@ -1942,3 +1942,17 @@ h3 { font-weight: 600; }
   .bcard__step { font-size: .85rem; }
   .bcard__cal { height: 640px; }
 }
+
+/* phones: testimonial rail a bit more zoomed out, so more cards show at once */
+@media (max-width: 560px) {
+  #voices .voices__rail { gap: 12px; }
+  #voices .flagcard { flex-basis: 50vw; padding: .75rem .7rem 1.5rem; gap: .55rem; border-radius: 16px; }
+  #voices .flagcard--video { flex-basis: 40vw; }
+  #voices .flagcard--shot { flex-basis: 64vw; }
+  #voices .flagcard--shot-wide { flex-basis: 70vw; }
+  #voices .flagcard--shot .shot { max-height: 150px; }
+  #voices .flagcard blockquote { font-size: .72rem; line-height: 1.36; }
+  #voices .flagcard figcaption { font-size: .6rem; gap: .45rem; }
+  #voices .flagcard .avatar { width: 24px; height: 24px; font-size: .58rem; }
+  #voices .flagcard__more { font-size: .66rem; }
+}
