@@ -1956,3 +1956,9 @@ h3 { font-weight: 600; }
   #voices .flagcard .avatar { width: 24px; height: 24px; font-size: .58rem; }
   #voices .flagcard__more { font-size: .66rem; }
 }
+
+/* pricing ticket: effective hourly rate, as its own number */
+.ticket__rate { display: flex; align-items: center; gap: .9rem; margin: -.4rem 0 1.4rem; padding: .7rem .9rem; border-radius: 14px; background: rgba(31, 29, 63, .06); }
+.ticket__rate b { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 1.6rem; line-height: 1; letter-spacing: -.03em; color: var(--accent); white-space: nowrap; }
+.ticket__rate span { font-size: .82rem; line-height: 1.35; color: var(--ink-soft); font-weight: 600; }
+@media (max-width: 560px) { .ticket__rate { gap: .7rem; padding: .55rem .7rem; margin: -.3rem 0 1rem; } .ticket__rate b { font-size: 1.35rem; } .ticket__rate span { font-size: .72rem; } }
