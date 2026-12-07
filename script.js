@@ -227,7 +227,11 @@
   const AUTO_MS = 2200;
   let autoTimer = null, paused = false, onScreen = false;
   const vidPlaying = () => $$('video', rail).some(v => !v.paused);   // never slide away from a video someone is watching
-  const tick = () => { if (!paused && onScreen && !document.hidden && !vidPlaying()) stepBy(1); };
+  // phones: don't slide while the page itself is being scrolled, or a swipe meant for the page gets caught by the moving rail
+  let pageScrollAt = 0;
+  addEventListener('scroll', () => { pageScrollAt = Date.now(); }, { passive: true });
+  const pageIdle = () => Date.now() - pageScrollAt > 1800;
+  const tick = () => { if (!paused && onScreen && pageIdle() && !document.hidden && !vidPlaying()) stepBy(1); };
   function restartAuto() { clearInterval(autoTimer); if (!reduce) autoTimer = setInterval(tick, AUTO_MS); }
   ['mouseenter', 'focusin', 'touchstart'].forEach(ev => rail.addEventListener(ev, () => { paused = true; }, { passive: true }));
   ['mouseleave', 'focusout'].forEach(ev => rail.addEventListener(ev, () => { paused = false; restartAuto(); }));

@@ -1962,3 +1962,7 @@ h3 { font-weight: 600; }
 .ticket__rate b { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: 1.6rem; line-height: 1; letter-spacing: -.03em; color: var(--accent); white-space: nowrap; }
 .ticket__rate span { font-size: .82rem; line-height: 1.35; color: var(--ink-soft); font-weight: 600; }
 @media (max-width: 560px) { .ticket__rate { gap: .7rem; padding: .55rem .7rem; margin: -.3rem 0 1rem; } .ticket__rate b { font-size: 1.35rem; } .ticket__rate span { font-size: .72rem; } }
+
+/* phones: vertical swipes over the testimonial rail scroll the page, not the rail */
+.voices__rail { touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
+@media (max-width: 760px) { .voices__rail { scroll-snap-type: x proximity; } }
