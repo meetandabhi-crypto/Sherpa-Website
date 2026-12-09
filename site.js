@@ -67,7 +67,7 @@ const SHERPA = {
           <input name="phone" type="tel" placeholder="Phone" autocomplete="tel" required aria-label="Phone" />
           <select name="year" aria-label="Year level"><option>Year 12</option><option>Year 11</option><option>Parent</option></select>
         </div>
-        <select name="subject" aria-label="Subject"><option value="">Subject (pick one)</option><option>VCE English</option><option>VCE Psychology</option><option>VCE General Maths</option><option>VCE Accounting</option></select>
+        <select name="VCE subject" aria-label="Subject"><option value="">Subject (pick one)</option><option>VCE English</option><option>VCE Psychology</option><option>VCE General Maths</option><option>VCE Accounting</option></select>
         <button class="cmodal__send" type="submit">Get my free call-back <span aria-hidden="true">&rarr;</span></button>
         <p class="cmodal__note" role="status"></p>
       </form>
@@ -194,9 +194,10 @@ const SHERPA = {
     bform.addEventListener('submit', async e => {
       e.preventDefault();
       const who = { name: bform.name.value.trim(), email: bform.email.value.trim(), phone: bform.phone.value.trim() };
-      const bad = { name: !who.name, email: !/^\S+@\S+\.\S+$/.test(who.email), phone: who.phone.replace(/\D/g, '').length < 8 };
-      Object.keys(bad).forEach(k => bform[k].classList.toggle('is-error', bad[k]));
+      const bad = { name: !who.name, email: !/^\S+@\S+\.\S+$/.test(who.email), phone: who.phone.replace(/\D/g, '').length < 8, 'VCE subject': !bform.elements['VCE subject'].value };
+      Object.keys(bad).forEach(k => bform.elements[k].classList.toggle('is-error', bad[k]));
       if (bad.name || bad.email || bad.phone) { bnote.className = 'cmodal__note is-bad'; bnote.textContent = 'Please add your name, email and a phone number.'; return; }
+      if (bad['VCE subject']) { bnote.className = 'cmodal__note is-bad'; bnote.textContent = 'Please pick a subject.'; return; }
       bsend.disabled = true; bsend.textContent = 'Sending…'; bnote.textContent = '';
       try {
         const res = await fetch(bform.action, { method: 'POST', body: new FormData(bform), headers: { Accept: 'application/json' } });
@@ -226,6 +227,9 @@ const SHERPA = {
     const badEmail = trial && !/^\S+@\S+\.\S+$/.test(email);
     cform.email.classList.toggle('is-error', badEmail);
     if (badEmail && name && phone.replace(/\D/g, '').length >= 8) { cnote.textContent = 'Please add an email so we can send your booking.'; cnote.className = 'cmodal__note is-bad'; return; }
+    const subj = cform.elements['VCE subject'];
+    const badSubj = trial && !subj.value; subj.classList.toggle('is-error', badSubj);
+    if (badSubj && name && phone.replace(/\D/g, '').length >= 8 && !badEmail) { cnote.textContent = 'Please pick a subject.'; cnote.className = 'cmodal__note is-bad'; return; }
     cform.name.classList.toggle('is-error', !name);
     cform.phone.classList.toggle('is-error', phone.replace(/\D/g, '').length < 8);
     if (!name || phone.replace(/\D/g, '').length < 8) { cnote.textContent = 'Please add your name and a phone number we can call.'; cnote.className = 'cmodal__note is-bad'; return; }
@@ -233,7 +237,7 @@ const SHERPA = {
     try {
       const res = await fetch(cform.action, { method: 'POST', body: new FormData(cform), headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error();
-      const who = { name, email, phone, subject: cform.subject.value };
+      const who = { name, email, phone, subject: subj.value };
       cnote.className = 'cmodal__note is-good';
       if (trial && SHERPA.booking) {
         // step 2: the calendar, inside the same popup
