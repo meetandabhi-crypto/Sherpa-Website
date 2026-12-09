@@ -6,7 +6,7 @@
 /* ======================= EDIT THESE ======================= */
 const SHERPA = {
   phone: '0481 840 013',           // Abhi's mobile. Leave '' to hide Call / Text.
-  booking: 'https://calendly.com/meetandabhi/15-min-fit-call',   // Calendly link. Leave '' to hide "Pick a time instantly".
+  booking: '',   // Calendly removed: bookings come in through the form only. Put a Calendly link here to bring the calendar step back.
   instagram: 'https://www.instagram.com/sherpa_ed/',
   formspree: 'https://formspree.io/f/mnpdzoqz',
   // pricing (tentative, change any time)
@@ -84,7 +84,7 @@ const SHERPA = {
 
   // two moods: "Book a free trial" buttons and "Contact now" buttons
   const MODES = {
-    trial: { title: 'Book your free trial', sub: 'Pop in your details, then pick a time for a free 15-minute fit call.', subject: 'New free trial booking', send: 'Next: pick a time', fine: 'Takes 30 seconds · First class free · No payment details' },
+    trial: { title: 'Book your free trial', sub: 'Pop in your details and we\'ll be in touch to set up your free first class.', subject: 'New free trial booking', send: 'Book my free trial', fine: 'Takes 30 seconds · First class free · No payment details' },
     contact: { title: 'Contact us now', sub: 'Leave your details and we\'ll call you back, or reach us straight away below.', subject: 'New Sherpa call-back request', send: 'Get my free call-back', fine: 'Free call · No obligation' },
   };
   let mode = MODES.contact;
@@ -189,18 +189,11 @@ const SHERPA = {
   /* bottom of the home page: the same two steps as the trial popup */
   const booker = $('#booker'), bform = $('#bookerForm');
   if (booker && bform) {
-    const bnote = $('.cmodal__note', bform), bsend = $('.cmodal__send', bform), bcal = $('.bcard__cal', booker);
-    const bback = $('.bcard__back', booker), bstep = $('#bcardStep'), bfine = $('.bcard__fine', booker);
+    const bnote = $('.cmodal__note', bform), bsend = $('.cmodal__send', bform);
     const sendLabel = bsend.innerHTML;
-    const toForm = () => {
-      booker.classList.remove('is-cal'); bform.hidden = false; bfine.hidden = false;
-      bcal.hidden = true; bcal.innerHTML = ''; bback.hidden = true;
-      bstep.innerHTML = 'Step 1 of 2 &middot; Your details';
-    };
-    bback.addEventListener('click', toForm);
     bform.addEventListener('submit', async e => {
       e.preventDefault();
-      const who = { name: bform.name.value.trim(), email: bform.email.value.trim(), phone: bform.phone.value.trim(), subject: bform.subject.value };
+      const who = { name: bform.name.value.trim(), email: bform.email.value.trim(), phone: bform.phone.value.trim() };
       const bad = { name: !who.name, email: !/^\S+@\S+\.\S+$/.test(who.email), phone: who.phone.replace(/\D/g, '').length < 8 };
       Object.keys(bad).forEach(k => bform[k].classList.toggle('is-error', bad[k]));
       if (bad.name || bad.email || bad.phone) { bnote.className = 'cmodal__note is-bad'; bnote.textContent = 'Please add your name, email and a phone number.'; return; }
@@ -208,15 +201,7 @@ const SHERPA = {
       try {
         const res = await fetch(bform.action, { method: 'POST', body: new FormData(bform), headers: { Accept: 'application/json' } });
         if (!res.ok) throw new Error();
-        if (!SHERPA.booking) { bform.reset(); bnote.className = 'cmodal__note is-good'; bnote.textContent = 'Thanks! We\'ll call you shortly to book your free trial.'; return; }
-        await loadCalendly().then(() => {
-          booker.classList.add('is-cal'); bform.hidden = true; bfine.hidden = true;
-          bstep.innerHTML = 'Step 2 of 2 &middot; Pick a time <span>(your details are filled in)</span>';
-          bcal.hidden = false; bcal.innerHTML = ''; bback.hidden = false;
-          window.Calendly.initInlineWidget({ url: SHERPA.booking + '?' + calQuery(who), parentElement: bcal });
-          bform.reset();
-          booker.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }).catch(() => { bform.reset(); bnote.className = 'cmodal__note is-good'; bnote.textContent = 'Thanks! We\'ll call you shortly to book your free trial.'; });
+        bform.reset(); bnote.className = 'cmodal__note is-good'; bnote.textContent = 'Thanks! We\'ll call you shortly to book your free trial.';
       } catch {
         bnote.className = 'cmodal__note is-bad'; bnote.textContent = 'Sorry, that didn\'t send. Please try again, or message us on Instagram @sherpa_ed.';
       } finally {
