@@ -1966,3 +1966,12 @@ h3 { font-weight: 600; }
 /* phones: vertical swipes over the testimonial rail scroll the page, not the rail */
 .voices__rail { touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
 @media (max-width: 760px) { .voices__rail { scroll-snap-type: x proximity; } }
+
+/* score-only cards (student shared a result but no written testimonial) */
+.bigscore { font-family: var(--serif); font-weight: 700; font-size: 4.6rem; line-height: 1; color: inherit; letter-spacing: -.02em; }
+.bigscore small { display: block; margin-top: .5rem; font-family: inherit; font-size: .95rem; font-weight: 600; letter-spacing: 0; color: inherit; opacity: .75; }
+@media (max-width: 760px) { .bigscore { font-size: 3.4rem; } .bigscore small { font-size: .8rem; } }
+
+/* score-only card: no quote, so sit the name/score where the other cards have theirs */
+.flagcard--score, .tcard--score { justify-content: flex-end; }
+.flagcard--score figcaption, .tcard--score figcaption { margin-top: auto; }
