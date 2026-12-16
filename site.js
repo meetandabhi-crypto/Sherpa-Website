@@ -299,3 +299,24 @@ const SHERPA = {
     show(tabs.some(t => t.dataset.subjectTab === start) ? start : tabs[0].dataset.subjectTab);
   }
 })();
+
+/* VCE English program screenshots: turn each row into an endless sliding strip.
+   The set of screenshots is repeated until it's wider than the strip, then doubled,
+   so sliding by half the track loops seamlessly. */
+(() => {
+  document.querySelectorAll('.sprog__shots').forEach(box => {
+    const shots = [...box.children];
+    const track = document.createElement('div');
+    track.className = 'sprog__track';
+    box.appendChild(track);
+    const copies = Math.max(1, Math.ceil(6 / shots.length));   // at least ~6 shots per half, enough to fill wide screens
+    for (let half = 0; half < 2; half++)
+      for (let i = 0; i < copies; i++)
+        shots.forEach(s => {
+          const c = (half === 0 && i === 0) ? s : s.cloneNode(true);
+          if (c !== s) { c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; }
+          track.appendChild(c);
+        });
+    track.style.setProperty('--dur', (shots.length * copies * 7) + 's');   // ~7s per screenshot
+  });
+})();
