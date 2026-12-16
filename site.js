@@ -13,8 +13,8 @@ const SHERPA = {
   weekly: 80,                      // $ per subject per week
   weeks: 40,                       // weeks in the year (15 Jan to exams)
   blockWeeks: 5,                   // billing block length
-  extraSubjectOff: 0.10,           // 10% off each subject after the first
-  fullYearOff: 0.05,               // 5% off paying all 40 weeks upfront
+  extraSubjectOff: 0.05,           // 5% off each subject after the first
+  fullYearOff: 0.11,               // 11% off paying all 40 weeks upfront
   referralCredit: 40,              // $ credit per friend who enrols
 };
 /* ========================================================== */
@@ -161,7 +161,9 @@ const SHERPA = {
   })();
 
   $$('[data-contact]').forEach(b => b.addEventListener('click', e => open(e, 'contact')));
-  $$('[data-trial]').forEach(b => b.addEventListener('click', e => open(e, 'trial')));
+  /* "Book a free trial" buttons: on the home page they just scroll down to the booking form at
+     the bottom; on every other page they open the free trial popup right there */
+  if (!isHome) $$('a[href$="#enquire"]').forEach(b => b.addEventListener('click', e => open(e, 'trial')));
 
   /* ---------- Calendly: "Pick a time instantly" opens the booking calendar over the page ---------- */
   let calLoading = null;
@@ -269,7 +271,8 @@ const SHERPA = {
       const perWeek = SHERPA.weekly * (1 + (n - 1) * (1 - SHERPA.extraSubjectOff));
       const yearly = perWeek * SHERPA.weeks;
       const full = pay() === 'year';
-      const yearTotal = (full ? yearly * (1 - SHERPA.fullYearOff) : yearly) - r * SHERPA.referralCredit;
+      // full-year price is rounded to the nearest $10 (1 subject: $2,848 -> $2,850)
+      const yearTotal = (full ? Math.round(yearly * (1 - SHERPA.fullYearOff) / 10) * 10 : yearly) - r * SHERPA.referralCredit;
       const block = perWeek * SHERPA.blockWeeks;
       const saved = perWeekFull * SHERPA.weeks - yearTotal;
       $('#calcWeek', calc).textContent = money(full ? perWeek * (1 - SHERPA.fullYearOff) : perWeek);
