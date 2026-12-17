@@ -2104,3 +2104,29 @@ h3 { font-weight: 600; }
   .intro__word span { animation-duration: .55s; animation-delay: calc(.3s + var(--d)); }
   .intro__tag { animation-duration: .5s; animation-delay: .6s; }
 }
+
+/* phones: hide the week-by-week study design timeline on the subjects page (all subjects) */
+@media (max-width: 760px) { .spanel .tline, .wk-only { display: none; } }
+
+/* phones: the three paper cards (notes, topic tests, practice exams) sit side by side in a swipe row */
+@media (max-width: 760px) {
+  .res, #way .res--way { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: none; margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding: 2px var(--gutter) 6px; scroll-padding: 0 var(--gutter); }
+  .res::-webkit-scrollbar { display: none; }
+  .res__card { display: block; flex: 0 0 78%; scroll-snap-align: start; padding: .6rem .6rem 1rem; border-radius: 16px; }
+  .res__desk { height: 210px; border-radius: 12px; }
+  .res__desk .pp { top: 16px; transform-origin: 50% 0; }
+  .res__card h3 { margin: .85rem .3rem .25rem; font-size: 1.02rem; }
+  .res__card p { margin: 0 .3rem; font-size: .84rem; }
+}
+
+/* the always-visible "Book a free trial" button in the top bar: a pop, a gold ring and a shine every few seconds */
+@keyframes ctaPop { 0%, 64%, 100% { transform: scale(1); } 70% { transform: scale(1.1); } 76% { transform: scale(.96); } 82% { transform: scale(1.04); } 88% { transform: scale(1); } }
+@keyframes ctaRing { 0%, 64% { box-shadow: 0 0 0 0 rgba(227, 184, 119, .85); } 100% { box-shadow: 0 0 0 16px rgba(227, 184, 119, 0); } }
+@keyframes ctaShine { 0%, 62% { transform: translateX(-160%) skewX(-20deg); } 84%, 100% { transform: translateX(320%) skewX(-20deg); } }
+.nav__cta, .nav__mcta { position: relative; overflow: hidden; isolation: isolate;
+  animation: ctaPop 3s ease-in-out infinite, ctaRing 3s ease-out infinite; }
+.nav__cta::after, .nav__mcta::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 45%; pointer-events: none; z-index: -1;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .85), transparent); animation: ctaShine 3s ease-in-out infinite; }
+.nav__cta:hover, .nav__mcta:hover, .nav__cta:hover::after, .nav__mcta:hover::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .nav__cta, .nav__mcta, .nav__cta::after, .nav__mcta::after { animation: none; } }

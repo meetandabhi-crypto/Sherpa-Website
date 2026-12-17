@@ -208,9 +208,24 @@
   if (document.fonts) document.fonts.ready.then(drawRope);
   const gapPx = () => parseFloat(getComputedStyle(rail).columnGap) || 34;
   const atEnd = () => rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8;
+  // glide the rail ourselves: iPhone Safari ignores smooth scrollBy on a scroll-snap rail,
+  // so snapping is switched off for the length of the glide and back on afterwards
+  let gliding = 0;
+  const glide = to => {
+    to = Math.max(0, Math.min(rail.scrollWidth - rail.clientWidth, to));
+    const from = rail.scrollLeft, t0 = performance.now(), D = 650, id = ++gliding;
+    rail.style.scrollSnapType = 'none';
+    const step = now => {
+      if (id !== gliding) return;
+      const p = Math.min(1, (now - t0) / D), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      rail.scrollLeft = from + (to - from) * e;
+      if (p < 1) requestAnimationFrame(step); else rail.style.scrollSnapType = '';
+    };
+    requestAnimationFrame(step);
+  };
   const stepBy = dir => {
-    if (dir > 0 && atEnd()) { rail.scrollTo({ left: 0, behavior: 'smooth' }); return; }   // loop back to the first card
-    rail.scrollBy({ left: dir * (cards[0].offsetWidth + gapPx()), behavior: 'smooth' });
+    if (dir > 0 && atEnd()) { glide(0); return; }   // loop back to the first card
+    glide(rail.scrollLeft + dir * (cards[0].offsetWidth + gapPx()));
   };
   $('#vPrev').addEventListener('click', () => { stepBy(-1); restartAuto(); });
   $('#vNext').addEventListener('click', () => { stepBy(1); restartAuto(); });
@@ -234,7 +249,7 @@
   const pageIdle = () => Date.now() - pageScrollAt > 1800;
   const tick = () => { if (!paused && onScreen && pageIdle() && !document.hidden && !vidPlaying()) stepBy(1); };
   function restartAuto() { clearInterval(autoTimer); if (!reduce) autoTimer = setInterval(tick, AUTO_MS); }
-  ['mouseenter', 'focusin', 'touchstart'].forEach(ev => rail.addEventListener(ev, () => { paused = true; }, { passive: true }));
+  ['mouseenter', 'focusin', 'touchstart'].forEach(ev => rail.addEventListener(ev, () => { paused = true; if (ev === 'touchstart') { gliding++; rail.style.scrollSnapType = ''; } }, { passive: true }));
   ['mouseleave', 'focusout'].forEach(ev => rail.addEventListener(ev, () => { paused = false; restartAuto(); }));
   rail.addEventListener('touchend', () => { setTimeout(() => { paused = false; restartAuto(); }, 2500); }, { passive: true });
   new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }, { threshold: .3 }).observe(rail);
