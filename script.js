@@ -213,7 +213,7 @@
   let gliding = 0;
   const glide = to => {
     to = Math.max(0, Math.min(rail.scrollWidth - rail.clientWidth, to));
-    const from = rail.scrollLeft, t0 = performance.now(), D = 650, id = ++gliding;
+    const from = rail.scrollLeft, t0 = performance.now(), D = 480, id = ++gliding;
     rail.style.scrollSnapType = 'none';
     const step = now => {
       if (id !== gliding) return;
@@ -240,7 +240,7 @@
   rail.addEventListener('click', e => { if (dragged > 6 && e.target.closest('a')) { e.preventDefault(); e.stopPropagation(); } }, true);
 
   // autoplay: move to the next card every few seconds; pause while someone is reading or interacting
-  const AUTO_MS = innerWidth < 760 ? 3200 : 2200;   // a bit longer on phones, where one card fills the screen
+  const AUTO_MS = innerWidth < 760 ? 2000 : 1700;   // a bit longer on phones, where one card fills the screen
   let autoTimer = null, paused = false, onScreen = false;
   const vidPlaying = () => $$('video', rail).some(v => !v.paused && !v.muted);   // never slide away from a video someone is listening to (silent autoplay loops don't count)
   // phones: don't slide while the page itself is being scrolled, or a swipe meant for the page gets caught by the moving rail

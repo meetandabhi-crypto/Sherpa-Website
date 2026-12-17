@@ -2130,3 +2130,22 @@ h3 { font-weight: 600; }
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .85), transparent); animation: ctaShine 3s ease-in-out infinite; }
 .nav__cta:hover, .nav__mcta:hover, .nav__cta:hover::after, .nav__mcta:hover::after { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .nav__cta, .nav__mcta, .nav__cta::after, .nav__mcta::after { animation: none; } }
+
+/* phones: shorter tutor cards and smaller paper cards so the homepage is quicker to scroll */
+@media (max-width: 560px) {
+  #guides .dossier__photo { aspect-ratio: 5 / 2; }
+  #guides .dossier__img { object-position: 50% 30% !important; }
+  #guides .dossier__quote { display: none; }
+  #guides .dossier__facts { margin-bottom: 0; }
+}
+@media (max-width: 760px) {
+  .res__card { flex-basis: 60%; padding: .45rem .45rem .75rem; border-radius: 14px; }
+  .res__desk { height: 140px; border-radius: 10px; }
+  .res__desk .pp { top: 10px; }
+  .res__desk .pp--notes { transform: rotate(-4.5deg) scale(.7); }
+  .res__desk .pp--test { transform: rotate(1.6deg) scale(.7); }
+  .res__desk .pp--exam { transform: rotate(-2deg) scale(.7); }
+  .res__desk .pp--under, .res__desk .pp--u2, .res__desk .pp--u3 { transform: rotate(4deg) translate(8px, 4px) scale(.7); }
+  .res__card h3 { margin: .6rem .25rem .15rem; font-size: .92rem; }
+  .res__card p { margin: 0 .25rem; font-size: .76rem; line-height: 1.4; }
+}
