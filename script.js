@@ -106,7 +106,8 @@
   const startHero = () => { root.classList.add('ready'); layHero(); };
   if (root.classList.contains('intro-on') && intro) {
     const word = $('#introWord');
-    word.innerHTML = [...word.textContent].map((c, i) => `<span style="--d:${i * 35}ms">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+    const quick = innerWidth < 760;   // phones get a shorter intro
+    word.innerHTML = [...word.textContent].map((c, i) => `<span style="--d:${i * (quick ? 18 : 35)}ms">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
     let done = false;
     const exit = () => {
       if (done) return; done = true;
@@ -118,15 +119,15 @@
       document.body.appendChild(fly); mark.style.visibility = 'hidden';
       fly.animate([{ transform: 'none', color: '#F4F1EA' },
         { transform: `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${b.width / a.width})`, color: '#F4F1EA' }],
-        { duration: 1000, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' })
+        { duration: quick ? 650 : 1000, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' })
         .onfinish = () => { root.classList.add('mark-landed'); fly.remove(); };
       intro.classList.add('is-out');
-      setTimeout(startHero, 450);
-      setTimeout(() => intro.remove(), 1500);
+      setTimeout(startHero, quick ? 250 : 450);
+      setTimeout(() => intro.remove(), quick ? 900 : 1500);
     };
-    setTimeout(exit, 2300);
+    setTimeout(exit, quick ? 1250 : 2300);
     intro.addEventListener('click', exit);
-    setTimeout(() => { if (!done) exit(); }, 4000);   // never leave anyone stuck behind it
+    setTimeout(() => { if (!done) exit(); }, quick ? 2500 : 4000);   // never leave anyone stuck behind it
   } else {
     root.classList.add('ready', 'mark-landed');
     layHero();
@@ -224,9 +225,9 @@
   rail.addEventListener('click', e => { if (dragged > 6 && e.target.closest('a')) { e.preventDefault(); e.stopPropagation(); } }, true);
 
   // autoplay: move to the next card every few seconds; pause while someone is reading or interacting
-  const AUTO_MS = 2200;
+  const AUTO_MS = innerWidth < 760 ? 3200 : 2200;   // a bit longer on phones, where one card fills the screen
   let autoTimer = null, paused = false, onScreen = false;
-  const vidPlaying = () => $$('video', rail).some(v => !v.paused);   // never slide away from a video someone is watching
+  const vidPlaying = () => $$('video', rail).some(v => !v.paused && !v.muted);   // never slide away from a video someone is listening to (silent autoplay loops don't count)
   // phones: don't slide while the page itself is being scrolled, or a swipe meant for the page gets caught by the moving rail
   let pageScrollAt = 0;
   addEventListener('scroll', () => { pageScrollAt = Date.now(); }, { passive: true });

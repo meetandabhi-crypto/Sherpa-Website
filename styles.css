@@ -2093,3 +2093,14 @@ h3 { font-weight: 600; }
 .subj__chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 .subj.is-error .subj__chip span { border-color: #D9694F; }
 @media (max-width: 420px) { .subj__chip span { font-size: .84rem; padding: .6rem .65rem; gap: .45rem; } }
+
+/* hide the "one message away" support section on phones */
+@media (max-width: 760px) { .support { display: none; } }
+
+/* phones: a quicker opening screen (about 1.3s instead of 2.3s) */
+@media (max-width: 760px) {
+  .intro-on .intro { transition-duration: .75s; }
+  .intro__mark path { animation: markDraw .75s cubic-bezier(.6,0,.3,1) .05s forwards, markFill .35s ease .7s forwards; }
+  .intro__word span { animation-duration: .55s; animation-delay: calc(.3s + var(--d)); }
+  .intro__tag { animation-duration: .5s; animation-delay: .6s; }
+}
