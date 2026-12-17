@@ -2134,7 +2134,9 @@ h3 { font-weight: 600; }
 /* phones: shorter tutor cards and smaller paper cards so the homepage is quicker to scroll */
 @media (max-width: 560px) {
   #guides .dossier__photo { aspect-ratio: 5 / 2; }
-  #guides .dossier__img { object-position: 50% 30% !important; }
+  /* zoomed out: the photo is narrower than the card and the sides are filled with the photo's own grey backdrop */
+  #guides .dossier__photo { background: #838788; overflow: hidden; }
+  #guides .dossier__img { inset: auto; left: 50%; top: -12px; width: 56%; height: auto; aspect-ratio: 1; transform: translateX(-50%); object-position: 50% 50% !important; }
   #guides .dossier__quote { display: none; }
   #guides .dossier__facts { margin-bottom: 0; }
 }
